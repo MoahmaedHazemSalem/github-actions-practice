@@ -18,3 +18,24 @@ jobs:
 
       - name: Test Page Content
         run: grep -q "Hello GitHub Actions!" index.html
+
+  build:
+    name: Build Project
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get Project Files
+        uses: actions/checkout@v4
+
+      - name: Create Build Folder
+        run: mkdir dist
+
+      - name: Copy Website Files
+        run: cp index.html dist/
+
+      - name: Upload Build Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-build
+          path: dist/
