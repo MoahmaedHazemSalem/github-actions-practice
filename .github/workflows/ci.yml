@@ -1,0 +1,22 @@
+
+name: My First CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Test Project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get Project Files
+        uses: actions/checkout@v4
+
+      - name: Check HTML File
+        run: test -f index.html
+
+      - name: Test Page Content
+        run: grep -q "Hello GitHub Actions!" index.html
